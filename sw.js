@@ -1,4 +1,4 @@
-const CACHE = "schachtwerk-v3";
+const CACHE = "schachtwerk-v4";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -27,7 +27,8 @@ const PRECACHE = [
   "./bilder/wasser-2-nachher.jpg",
   "./bilder/wasser-2-vorher.jpg",
   "./bilder/anstrich-2-nachher.jpg",
-  "./bilder/anstrich-2-vorher.jpg"
+  "./bilder/anstrich-2-vorher.jpg",
+  "./bilder/wien-band.jpg"
 ];
 
 self.addEventListener("install", (event) => {
