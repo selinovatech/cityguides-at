@@ -1,3 +1,4 @@
+(() => {
 const hints = {
   Schachtreinigung: "Flächen getrennt nennen: Grube, Wände, Glas. Bei Glas die Seite, die Haltestellen und die Anlagennummer.",
   Schlüsselbergung: "Adresse, Lift und Stockwerk des Türspalts. Den Gegenstand beschreiben. Die Schachttür nicht selbst öffnen.",
@@ -28,3 +29,4 @@ const toggleDock = () => {
 };
 addEventListener("scroll", toggleDock, { passive: true });
 toggleDock();
+})();
