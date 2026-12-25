@@ -1,0 +1,9 @@
+﻿Lokale Vorschau über index.html öffnen. Schachtwerk ist ein ungeprüfter Arbeitsname. Alle Leistungen und Einsatzgebiete vor Veröffentlichung bestätigen.
+Zum Anpassen betrieb.json neben build.cjs anlegen. Nur vertrauenswürdige, HTML-sicher formatierte Angaben verwenden.
+{"name":"Schachtwerk","url":"","email":"","phone":"","ga":"","imprint":"","privacy":""}
+url mit https und ohne abschließenden Schrägstrich. ga nur nach Prüfung der Einwilligung und Datenschutzhinweise mit einer GA4-Mess-ID befüllen. Dann node build.cjs ausführen.
+Nur HTML, CSS, WebP, robots.txt und die generierte sitemap.xml auf den Webserver laden. HTTPS, Weiterleitungen, mobile Darstellung, E-Mail-Übergabe, Tracking und Widerruf prüfen.
+Suchmaschinen und KI-Suche
+Alle öffentlichen Seiten müssen HTTP 200 liefern. Firewall und CDN auf Sperren für Suchbots prüfen. Sitemap in Google Search Console und Bing Webmaster Tools einreichen. URL-Prüfung für jede Leistung verwenden. Belegte Qualifikationen mit Aussteller, Umfang, Datum und öffentlicher Prüfmöglichkeit ergänzen.
+Österreichweites Listing
+Bestehende Einträge bei Google Unternehmensprofil, Apple Business Connect, Bing Places, WKO Firmen A-Z, Herold und weiteren passenden Verzeichnissen prüfen. Einheitliche Firmendaten verwenden. Nur reale Standorte und tatsächlich bediente Regionen nennen. Inhaberschaft bestätigen und Eintragslinks dokumentieren.
