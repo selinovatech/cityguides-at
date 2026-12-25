@@ -9,18 +9,26 @@ const hints = {
 const form = document.forms[0];
 if (form) {
   const select = form.querySelector("select");
-  const area = form.querySelector("textarea");
   const hint = form.querySelector(".hint");
   const clean = form.querySelector(".clean");
+  const keys = form.querySelector(".keys");
+  const water = form.querySelector(".water");
+  const paint = form.querySelector(".paint");
   const shot = form.querySelector(".shot");
   const output = form.querySelector("output");
+  const blocks = {
+    Schachtreinigung: clean,
+    Schlüsselbergung: keys,
+    Wasserschaden: water,
+    Schachtanstrich: paint
+  };
   const apply = () => {
     const text = hints[select.value] || "";
-    const cleaning = select.value === "Schachtreinigung";
-    if (area && !area.value) area.placeholder = text;
     if (hint) hint.textContent = text;
-    if (clean) clean.hidden = !cleaning;
-    if (shot) shot.hidden = cleaning;
+    Object.entries(blocks).forEach(([name, block]) => {
+      if (block) block.hidden = select.value !== name;
+    });
+    if (shot) shot.hidden = select.value === "Schachtreinigung";
   };
   select.addEventListener("change", apply);
   apply();
@@ -30,16 +38,47 @@ if (form) {
       if (picked) picked.textContent = [...input.files].map((file) => file.name).join(", ");
     });
   });
+  const value = (name) => {
+    const el = form.elements.namedItem(name);
+    return el && "value" in el ? el.value : "";
+  };
+  const add = (lines, label, name) => {
+    const text = String(value(name)).trim();
+    if (text) lines.push(label + ": " + text);
+  };
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const lines = [
-      "Anfrage für " + form.leistung.value,
-      "PLZ " + form.plz.value,
-      form.text.value.trim()
-    ];
-    if (form.grad && form.grad.value) lines.push("Art des Schmutzes: " + form.grad.value);
-    if (form.staerke && form.staerke.value) lines.push("Stärke: " + form.staerke.value);
-    const files = [...form.querySelectorAll("input[type=file]")].flatMap((input) => [...input.files]);
+    const lines = ["Anfrage für " + value("leistung"), "PLZ " + value("plz")];
+    add(lines, "Name", "name");
+    add(lines, "Objekt", "objekt");
+    add(lines, "Lifte", "lifte");
+    add(lines, "Stockwerk", "stock");
+    if (clean && !clean.hidden) {
+      const areas = [...form.querySelectorAll("input[name=flaeche]:checked")].map((box) => box.value);
+      if (areas.length) lines.push("Flächen: " + areas.join(", "));
+      add(lines, "Art des Schmutzes", "grad");
+      add(lines, "Stärke", "staerke");
+      add(lines, "Seite bei Glas", "seite");
+      add(lines, "Haltestellen", "halte");
+      add(lines, "Anlagennummer", "anlage");
+    }
+    if (keys && !keys.hidden) {
+      add(lines, "Gegenstand", "gegenstand");
+      add(lines, "Lage", "lage");
+    }
+    if (water && !water.hidden) {
+      add(lines, "Zeitpunkt", "zeit");
+      add(lines, "Sichtbar", "sicht");
+    }
+    if (paint && !paint.hidden) {
+      add(lines, "Sicht", "sehen");
+      add(lines, "Bereich", "bereich");
+    }
+    const note = value("text").trim();
+    if (note) lines.push(note);
+    const files = [...form.querySelectorAll("input[type=file]")]
+      .filter((input) => !input.closest("[hidden]"))
+      .flatMap((input) => [...input.files]);
     if (files.length > 8) {
       output.textContent = "Höchstens 8 Dateien.";
       return;
@@ -59,9 +98,9 @@ if (form) {
         if (error && error.name === "AbortError") return;
       }
     }
-    const note = files.length ? "\n\nBitte die Dateien in diesem Chat anhängen." : "";
+    const extra = files.length ? "\n\nBitte die Dateien in diesem Chat anhängen." : "";
     output.textContent = files.length ? "WhatsApp öffnet den Text. Die Dateien dort anhängen." : "WhatsApp öffnet die Anfrage.";
-    location.href = "https://wa.me/436606528023?text=" + encodeURIComponent(text + note);
+    location.href = "https://wa.me/436606528023?text=" + encodeURIComponent(text + extra);
   });
 }
 
