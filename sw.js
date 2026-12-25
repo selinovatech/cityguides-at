@@ -1,4 +1,4 @@
-const CACHE = "schachtwerk-v2";
+const CACHE = "schachtwerk-v3";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -7,6 +7,7 @@ const PRECACHE = [
   "./schachtreinigung.html",
   "./wasserschaden.html",
   "./style.css",
+  "./compare.js",
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png",
@@ -18,7 +19,15 @@ const PRECACHE = [
   "./bilder/wasser-nachher.jpg",
   "./bilder/wasser-vorher.jpg",
   "./bilder/anstrich-nachher.jpg",
-  "./bilder/anstrich-vorher.jpg"
+  "./bilder/anstrich-vorher.jpg",
+  "./bilder/reinigung-2-nachher.jpg",
+  "./bilder/reinigung-2-vorher.jpg",
+  "./bilder/bergung-2-nachher.jpg",
+  "./bilder/bergung-2-vorher.jpg",
+  "./bilder/wasser-2-nachher.jpg",
+  "./bilder/wasser-2-vorher.jpg",
+  "./bilder/anstrich-2-nachher.jpg",
+  "./bilder/anstrich-2-vorher.jpg"
 ];
 
 self.addEventListener("install", (event) => {
