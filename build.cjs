@@ -47,8 +47,8 @@ ${s?compareOf(compares[i-1]):''}
 ${i?'':ablauf+partner}
 <section id="gebiet"><label>Einsatzgebiet</label><h2>Ihr Standort in Österreich</h2><p>Für Anfragen aus Wien, Niederösterreich, dem Burgenland, Oberösterreich, der Steiermark, Kärnten, Salzburg, Tirol und Vorarlberg prüfen wir die Verfügbarkeit anhand der Postleitzahl. Einsatztermin und Anfahrtskosten werden vor der Beauftragung abgestimmt.</p></section>
 <section id="fragen"><label>Häufige Fragen</label><h2>Vor dem Einsatz</h2>${services.map(x=>'<details><summary>'+x[3]+'</summary><p>'+x[4]+' <a href="'+x[0]+'.html">Mehr erfahren</a></p></details>').join('')}<details><summary>Ist die Objektbegehung kostenlos?</summary><p>Ja. Die Begehung des Objekts ist kostenlos und dient einer objektiven, nachvollziehbaren Kalkulation, bevor ein Auftrag erteilt wird. Einsatztermin und Anfahrtskosten der späteren Arbeit werden davon getrennt vor der Beauftragung abgestimmt.</p></details><details><summary>Wie kann ich einen Qualifikationsnachweis prüfen?</summary><p>Fragen Sie vor der Beauftragung nach Aussteller, Inhaber, Gültigkeit und den konkret abgedeckten Tätigkeiten. Gleichen Sie diese Angaben mit dem Auftrag für Ihre Anlage ab.</p></details></section>
-<section id="kontakt"><label>Kontakt</label><h2>Anfrage vorbereiten</h2>${phone?'<a href="tel:'+phone.replace(/ /g,'')+'">'+phone+'</a>':''}<form><select aria-label="Leistung">${services.map(x=>'<option '+(s===x?'selected':'')+'>'+x[1]+'</option>').join('')}</select><input required pattern="[1-9][0-9]{3}" inputmode="numeric" placeholder="Postleitzahl" aria-label="Postleitzahl"><textarea aria-label="Beschreibung" placeholder="Objekt, Anzahl der Lifte und gewünschte Arbeiten"></textarea><button class="btn">${email?'E-Mail öffnen ↗':'Anfragetext erstellen →'}</button><output aria-live="polite"></output></form></section></main>
-<footer>${logo}<details><summary>Impressum</summary>${imprint||'Entwurf · Betreiberangaben ausständig'}</details><details><summary>Datenschutz</summary>${privacy||'Die Vorschau erstellt den Anfragetext lokal im Browser. Es werden keine Analysedienste geladen.'}</details>${ga?'<button id="stats">Statistik erlauben</button>':''}</footer>
+<section id="kontakt"><label>Kontakt</label><h2>Anfrage vorbereiten</h2>${phone?'<a href="tel:'+phone.replace(/ /g,'')+'">'+phone+'</a>':''}<form><select aria-label="Leistung">${services.map(x=>'<option '+(s===x?'selected':'')+'>'+x[1]+'</option>').join('')}</select><input required pattern="[1-9][0-9]{3}" inputmode="numeric" placeholder="Postleitzahl" aria-label="Postleitzahl"><textarea aria-label="Beschreibung" placeholder="Objekt, Anzahl der Lifte und gewünschte Arbeiten"></textarea><button class="btn">Per WhatsApp senden</button><output aria-live="polite"></output></form></section></main>
+<footer>${logo}<details><summary>Impressum</summary>${imprint||'Entwurf · Betreiberangaben ausständig'}</details><details><summary>Datenschutz</summary>${privacy||'Die Anfrage öffnet WhatsApp mit dem eingegebenen Text. Es werden keine Analysedienste geladen.'}</details>${ga?'<button id="stats">Statistik erlauben</button>':''}</footer>
 <a class="dock" href="#kontakt">Anfrage vorbereiten <span>↗</span></a>
 <script src="compare.js"></script>
 <script src="site.js"></script>
@@ -58,8 +58,7 @@ const form=document.forms[0]
 form.onsubmit=e=>{
 e.preventDefault()
 const msg=['Anfrage für '+form[0].value,'PLZ '+form[1].value,form[2].value].join('\\n')
-document.querySelector('output').innerText=msg+'\\n\\nNoch nicht versendet.'
-${email?"location.href='mailto:"+email+"?subject=Objektanfrage&body='+encodeURIComponent(msg)":""}
+location.href='https://wa.me/436606528023?text='+encodeURIComponent(msg)
 }
 ${ga?`const id='${ga}',btn=document.querySelector('#stats')
 function track(){window.dataLayer=[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config',id);const t=document.createElement('script');t.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.append(t);btn.textContent='Statistik widerrufen'}

@@ -1,4 +1,4 @@
-const CACHE = "schachtwerk-v9";
+const CACHE = "schachtwerk-v10";
 const PRECACHE = [
   "./",
   "./index.html",
