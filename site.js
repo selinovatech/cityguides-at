@@ -46,9 +46,9 @@ if (form) {
     const text = String(value(name)).trim();
     if (text) lines.push(label + ": " + text);
   };
-  form.addEventListener("submit", async (event) => {
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const lines = ["Anfrage für " + value("leistung"), "PLZ " + value("plz")];
+    const lines = ["Leistung: " + value("leistung"), "PLZ: " + value("plz")];
     add(lines, "Name", "name");
     add(lines, "Objekt", "objekt");
     add(lines, "Lifte", "lifte");
@@ -74,8 +74,14 @@ if (form) {
       add(lines, "Sicht", "sehen");
       add(lines, "Bereich", "bereich");
     }
-    const note = value("text").trim();
-    if (note) lines.push(note);
+    const anliegen = value("anliegen").trim();
+    if (!anliegen) {
+      output.textContent = "Bitte das Anliegen kurz schreiben.";
+      const field = form.elements.namedItem("anliegen");
+      if (field && field.focus) field.focus();
+      return;
+    }
+    lines.unshift("Anliegen: " + anliegen);
     const files = [...form.querySelectorAll("input[type=file]")]
       .filter((input) => !input.closest("[hidden]"))
       .flatMap((input) => [...input.files]);
@@ -87,20 +93,10 @@ if (form) {
       output.textContent = "Eine Datei ist größer als 12 MB.";
       return;
     }
-    if (files.length) lines.push("Dateien: " + files.map((file) => file.name).join(", "));
+    if (files.length) lines.push("Dateien bitte anhängen: " + files.map((file) => file.name).join(", "));
     const text = lines.filter(Boolean).join("\n");
-    if (files.length && navigator.canShare && navigator.canShare({ files })) {
-      try {
-        await navigator.share({ text, files });
-        output.textContent = "Freigabe ist offen. WhatsApp wählen und senden.";
-        return;
-      } catch (error) {
-        if (error && error.name === "AbortError") return;
-      }
-    }
-    const extra = files.length ? "\n\nBitte die Dateien in diesem Chat anhängen." : "";
-    output.textContent = files.length ? "WhatsApp öffnet den Text. Die Dateien dort anhängen." : "WhatsApp öffnet die Anfrage.";
-    location.href = "https://wa.me/436606528023?text=" + encodeURIComponent(text + extra);
+    output.textContent = files.length ? "WhatsApp öffnet das Anliegen. Die Dateien dort anhängen und senden." : "WhatsApp öffnet das Anliegen. Dort auf Senden tippen.";
+    location.href = "https://wa.me/436606528023?text=" + encodeURIComponent(text);
   });
 }
 
