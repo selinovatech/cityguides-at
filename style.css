@@ -70,12 +70,12 @@ aside>span{margin-left:auto}
 .wa{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;color:#128C3E;background:#fff;border:1px solid #fff;border-radius:4px;padding:3px 9px;font:700 13px "Segoe UI",Arial;line-height:1.2;white-space:nowrap}
 .wa svg{width:15px;height:15px;display:block;fill:#25D366}
 .wa:hover{background:#e9fff1}
-.seal-run{height:52px;overflow:hidden;background:linear-gradient(180deg,#f8f9fa,#d7dee4 46%,#eef1f4);border-top:1px solid #fff;border-bottom:1px solid #aeb6be;box-shadow:inset 0 1px 0 #fff,inset 0 -7px 10px rgba(80,90,100,.14)}
+.seal-run{display:flex;align-items:center;padding-block:2px;overflow:hidden;background:linear-gradient(180deg,#f8f9fa,#d7dee4 46%,#eef1f4);border-top:1px solid #fff;border-bottom:1px solid #aeb6be;box-shadow:inset 0 1px 0 #fff}
 .seal-track{display:flex;width:max-content;gap:14px;animation:seal-right 26s linear infinite}
 .seal-track ul{display:flex;align-items:center;gap:14px;margin:0;padding:0;list-style:none}
-.seal-track li{display:flex;align-items:center;gap:6px;color:#3e474e;font:600 13px "Segoe UI",Arial;letter-spacing:.03em;white-space:nowrap}
+.seal-track li{display:flex;align-items:center;gap:6px;color:#3e474e;font:600 13px/1 "Segoe UI",Arial;letter-spacing:.03em;white-space:nowrap}
 .seal-track svg{width:26px;height:26px;display:block}
 @keyframes seal-right{from{transform:translateX(-50%)}to{transform:translateX(0)}}
-@media(max-width:600px){.seal-run{height:46px}.seal-track li{font-size:12px}.wa{padding:3px 8px}}
+@media(max-width:600px){.seal-track li{font-size:12px}.seal-track svg{width:22px;height:22px}.wa{padding:3px 8px}}
 @media(max-width:800px){.hero{flex-wrap:wrap}.shaft-wrap,.ask{grid-template-columns:1fr}.brief-list li{grid-template-columns:40px 1fr}}
 .card,.step{background:#fff;border:1px solid #e4e7eb}.card{border-bottom-width:4px}.card:hover{border-color:#d0121a}
